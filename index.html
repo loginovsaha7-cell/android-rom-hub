@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android ROM Hub</title>
+<meta name="description" content="Каталог альтернативных Android-прошивок">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:#edf5ff;
+ font-family:Arial,sans-serif
+}
+header{
+ text-align:center;padding:35px 15px;
+ background:linear-gradient(135deg,#102e50,#11152b);
+ border-bottom:1px solid #263c59
+}
+header h1{color:#55d9ff;font-size:32px;margin:0}
+header p{color:#b5c5d9}
+main{max-width:950px;margin:auto;padding:18px}
+h2{color:#55d9ff}
+input,select{
+ width:100%;padding:14px;margin:7px 0;
+ border:1px solid #30445f;border-radius:10px;
+ background:#111c2e;color:white;font-size:15px
+}
+.filters{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+.card{
+ background:#111c2e;border:1px solid #263d59;
+ padding:18px;border-radius:14px;margin:15px 0
+}
+.card h3{color:#55d9ff;margin-top:0}
+.tag{
+ display:inline-block;background:#1d3852;
+ color:#8de5ff;padding:6px 10px;
+ border-radius:20px;font-size:12px
+}
+a{
+ display:inline-block;background:#087eae;color:white;
+ padding:11px 15px;border-radius:9px;
+ text-decoration:none;margin-top:8px
+}
+.warning{
+ background:#382b17;color:#ffdc91;
+ padding:14px;border-radius:10px;line-height:1.5
+}
+footer{text-align:center;padding:25px;color:#8496ae}
+#count{color:#9db1c9}
+@media(max-width:550px){
+ .filters{grid-template-columns:1fr}
+ header h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>Android ROM Hub</h1>
+ <p>Каталог альтернативных Android-прошивок</p>
+</header>
+
+<main>
+
+<div class="warning">
+⚠️ Внимание! Прошивки устанавливаются на свой риск.
+Перед установкой проверяй точную модель и кодовое имя
+устройства. Наличие сборки для конкретной модели
+нужно проверять на сайте разработчика.
+</div>
+
+<h2>Поиск устройств</h2>
+<input id="search" placeholder="Введите название телефона..." oninput="render()">
+
+<div class="filters">
+<select id="brand" onchange="render()">
+<option value="all">Все бренды</option>
+<option value="Xiaomi">Xiaomi</option>
+<option value="Samsung">Samsung</option>
+<option value="OnePlus">OnePlus</option>
+</select>
+
+<select id="project" onchange="render()">
+<option value="all">Все проекты</option>
+<option value="crDroid">crDroid</option>
+<option value="LineageOS">LineageOS</option>
+<option value="/e/OS">/e/OS</option>
+</select>
+</div>
+
+<h2>Каталог смартфонов</h2>
+<p id="count"></p>
+<div id="catalog"></div>
+
+<h2>Проекты прошивок</h2>
+
+<div class="card">
+<h3>LineageOS</h3>
+<p>Альтернативная операционная система на базе Android.</p>
+<a href="https://lineageos.org/" target="_blank">Официальный сайт</a>
+</div>
+
+<div class="card">
+<h3>crDroid</h3>
+<p>Проект кастомных Android-прошивок.</p>
+<a href="https://crdroid.net/" target="_blank">Официальный сайт</a>
+</div>
+
+<div class="card">
+<h3>/e/OS</h3>
+<p>Альтернативная мобильная операционная система.</p>
+<a href="https://e.foundation/" target="_blank">Официальный сайт</a>
+</div>
+
+</main>
+
+<footer>
+Android ROM Hub © 2026
+</footer>
+
+<script>
+const devices=[
+{name:"POCO X7 Pro",brand:"Xiaomi",code:"rodin",project:"crDroid",url:"https://crdroid.net/"},
+{name:"Redmi Note 13 Pro 5G",brand:"Xiaomi",code:"garnet",project:"LineageOS",url:"https://lineageos.org/"},
+{name:"Samsung Galaxy A52s 5G",brand:"Samsung",code:"a52sxq",project:"LineageOS",url:"https://lineageos.org/"},
+{name:"Samsung Galaxy A52",brand:"Samsung",code:"a52q",project:"crDroid",url:"https://crdroid.net/"},
+{name:"OnePlus 7 Pro",brand:"OnePlus",code:"guacamole",project:"LineageOS",url:"https://lineageos.org/"}
+];
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const b=document.getElementById("brand").value;
+ const p=document.getElementById("project").value;
+
+ const result=devices.filter(d=>
+  (d.name+" "+d.code).toLowerCase().includes(q)&&
+  (b==="all"||d.brand===b)&&
+  (p==="all"||d.project===p)
+ );
+
+ document.getElementById("count").textContent=
+ "Найдено устройств: "+result.length;
+
+ document.getElementById("catalog").innerHTML=
+ result.length?result.map(d=>`
+ <div class="card">
+ <h3>${d.name}</h3>
+ <span class="tag">${d.brand}</span>
+ <p>Кодовое имя: <b>${d.code}</b></p>
+ <p>Проект: ${d.project}</p>
+ <a href="${d.url}" target="_blank">Перейти к проекту</a>
+ <p style="font-size:12px;color:#9aabc1">
+ Сборка для этой модели не подтверждена.
+ </p>
+ </div>
+ `).join(""):"<p>Ничего не найдено.</p>";
+}
+render();
+</script>
+</body>
+  </html>
